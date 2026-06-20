@@ -29,7 +29,7 @@ A simple web application that tells you whether it will rain tomorrow in any cit
    npm i
    ```
 
-3. Open `index.js` and add your OpenWeatherMap API key on line 25.
+3. Open `index.js` and get your OpenWeatherMap API key.
 
 4. Start the server:
    ```bash
