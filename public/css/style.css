@@ -1,0 +1,153 @@
+/*
+  Main stylesheet for the "Will It Rain Tomorrow?" app.
+  Uses a clean, modern design with a blue color scheme to match the weather theme.
+*/
+
+/* Reset default browser spacing and set a base font for the entire page. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Style the <body> element — this is the overall page background and layout. */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* The main content container — a white card centered on the page. */
+.container {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+/* Main page title */
+h1 {
+  color: #333;
+  font-size: 2em;
+  margin-bottom: 5px;
+}
+
+/* Subtitle text under the main heading */
+.subtitle {
+  color: #888;
+  margin-bottom: 30px;
+  font-size: 1em;
+}
+
+/* The form input + button group */
+.form-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* The text input where users type the city name */
+.form-group input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  font-size: 1em;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+/* Change the border color when the input is focused (clicked into) */
+.form-group input:focus {
+  border-color: #667eea;
+}
+
+/* The search button */
+.form-group button {
+  padding: 12px 24px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+/* Darken the button when hovering over it */
+.form-group button:hover {
+  background: #5a6fd6;
+}
+
+/* The results section — shown after a successful search */
+.result {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 15px;
+  background: #f8f9ff;
+}
+
+/* City name heading in the results */
+.result h2 {
+  color: #333;
+  margin-bottom: 15px;
+}
+
+/* The rain status box — contains the icon and message */
+.rain-status {
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+/* The large weather icon (sun or rain) */
+.rain-status .icon {
+  font-size: 3em;
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* The text inside the rain status box */
+.rain-status p {
+  font-size: 1.2em;
+  font-weight: 600;
+}
+
+/* Green styling when it will NOT rain */
+.rain-no {
+  background: #d4edda;
+  color: #155724;
+}
+
+/* Red/orange styling when it WILL rain */
+.rain-yes {
+  background: #fff3cd;
+  color: #856404;
+}
+
+/* The temperature and conditions details */
+.details {
+  text-align: left;
+  padding: 10px;
+}
+
+.details p {
+  color: #555;
+  margin: 8px 0;
+  font-size: 1em;
+}
+
+/* Error message box — red themed */
+.error-box {
+  background: #f8d7da;
+  color: #721c24;
+  padding: 15px;
+  border-radius: 10px;
+}

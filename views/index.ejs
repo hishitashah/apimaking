@@ -1,0 +1,107 @@
+<!--
+  This is our EJS template file. EJS lets us mix regular HTML with JavaScript.
+  Anything inside <%= %> tags gets replaced with actual data when the page loads.
+  Anything inside <% %> tags runs JavaScript logic (like if/else statements)
+  but doesn't output anything directly to the page.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!--
+    The viewport meta tag ensures the page looks good on mobile devices
+    by setting the width to match the device's screen width.
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will It Rain Tomorrow?</title>
+  <!--
+    Link to our external CSS file for styling. Express serves this from
+    the 'public' folder, so '/css/style.css' maps to 'public/css/style.css'.
+  -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <div class="container">
+    <!-- Main heading of the page -->
+    <h1>Will It Rain Tomorrow?</h1>
+    <p class="subtitle">Enter a city to find out if you need an umbrella.</p>
+
+    <!--
+      This form lets the user type a city name and submit it.
+      - action="/" means the form data is sent to the "/" URL.
+      - method="POST" means it sends a POST request (not GET), which is
+        standard for submitting form data that triggers a server action.
+      When submitted, Express handles it with our app.post("/") route.
+    -->
+    <form action="/" method="POST">
+      <div class="form-group">
+        <!--
+          The 'name' attribute ("city") is crucial — it determines the key
+          used in req.body. So req.body.city will contain whatever the user typed.
+          'required' prevents the form from submitting if the field is empty.
+          'placeholder' shows grey hint text when the field is empty.
+        -->
+        <input
+          type="text"
+          name="city"
+          placeholder="Enter city name (e.g., London)"
+          required
+        >
+        <button type="submit">Search</button>
+      </div>
+    </form>
+
+    <!--
+      EJS conditional: only show the error section if 'error' is not null.
+      <% %> runs JavaScript logic without outputting to the page.
+      This block appears when the user enters an invalid city or the API fails.
+    -->
+    <% if (error) { %>
+      <div class="result error-box">
+        <!--
+          <%= %> outputs the value of 'error' into the HTML.
+          This is the error message string we passed from index.js.
+        -->
+        <p><%= error %></p>
+      </div>
+    <% } %>
+
+    <!--
+      EJS conditional: only show weather results if 'weather' is not null.
+      This block appears after a successful API call, when we have data.
+    -->
+    <% if (weather) { %>
+      <div class="result">
+        <!-- Display the city name returned by the API -->
+        <h2>Forecast for <%= weather.city %></h2>
+
+        <!--
+          Check the willRain boolean to show the appropriate message.
+          This is the core feature: telling the user whether to bring an umbrella.
+        -->
+        <% if (weather.willRain) { %>
+          <div class="rain-status rain-yes">
+            <span class="icon">&#9748;</span> <!-- Umbrella with rain icon -->
+            <p>Yes, it will likely rain! Bring an umbrella!</p>
+          </div>
+        <% } else { %>
+          <div class="rain-status rain-no">
+            <span class="icon">&#9728;</span> <!-- Sun icon -->
+            <p>No rain expected. Enjoy your day!</p>
+          </div>
+        <% } %>
+
+        <!-- Show extra weather details for context -->
+        <div class="details">
+          <p><strong>Temperature:</strong> <%= weather.temp %>&deg;C</p>
+          <p><strong>Conditions:</strong> <%= weather.description %></p>
+        </div>
+      </div>
+    <% } %>
+
+  </div>
+
+</body>
+</html>
